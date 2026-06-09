@@ -19,17 +19,17 @@ const SidebarItem: React.FC<SidebarItemProps> = ({ to, icon, text, badge }) => {
     <NavLink
       to={to}
       className={({ isActive }) => 
-        `flex items-center px-4 py-3 rounded-lg transition-smooth relative group ${
+        `flex items-center px-4 py-3 rounded-xl transition-smooth relative group ${
           isActive 
-            ? 'bg-gradient-to-r from-primary-50 to-primary-100 text-primary-700 shadow-sm' 
-            : 'text-secondary-700 hover:bg-slate-100 hover:text-secondary-900'
+            ? 'bg-primary-600/20 text-primary-400 border border-primary-500/30 shadow-sm glow-primary' 
+            : 'text-secondary-400 hover:bg-secondary-800/60 hover:text-secondary-100 border border-transparent'
         }`
       }
     >
       <span className="mr-3 flex-shrink-0">{icon}</span>
       <span className="text-sm font-semibold flex-1">{text}</span>
       {badge && (
-        <span className="ml-2 inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-error-500 text-white">
+        <span className="ml-2 inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-bold bg-error-500 text-white">
           {badge}
         </span>
       )}
@@ -68,9 +68,9 @@ export const Sidebar: React.FC = () => {
   ];
   
   return (
-    <div className="w-72 bg-gradient-to-b from-white to-slate-50 h-full border-r border-slate-200 hidden lg:flex lg:flex-col">
+    <div className="w-72 bg-secondary-900 h-full border-r border-secondary-800 hidden lg:flex lg:flex-col">
       {/* User Profile Section */}
-      <div className="p-5 border-b border-slate-200">
+      <div className="p-5 border-b border-secondary-800">
         <div className="flex items-center space-x-3">
           <Avatar
             src={user.avatarUrl}
@@ -79,7 +79,7 @@ export const Sidebar: React.FC = () => {
             status={user.isOnline ? 'online' : 'offline'}
           />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-secondary-900 truncate">{user.name}</p>
+            <p className="text-sm font-bold text-white truncate">{user.name}</p>
             <p className="text-xs text-secondary-500 capitalize">{user.role}</p>
           </div>
         </div>
@@ -100,7 +100,7 @@ export const Sidebar: React.FC = () => {
         </div>
         
         {/* Settings Section */}
-        <div className="mt-8 pt-6 border-t border-slate-200">
+        <div className="mt-8 pt-6 border-t border-secondary-800">
           <h3 className="px-4 text-xs font-bold text-secondary-600 uppercase tracking-wider mb-3">
             Other
           </h3>
@@ -118,14 +118,14 @@ export const Sidebar: React.FC = () => {
       </div>
       
       {/* Footer Section */}
-      <div className="p-4 border-t border-slate-200 bg-gradient-to-r from-primary-50 to-accent-50">
-        <div className="rounded-xl p-4 bg-white border-2 border-primary-200">
+      <div className="p-4 border-t border-secondary-800">
+        <div className="rounded-xl p-4 bg-gradient-to-br from-primary-900/50 to-accent-900/50 border border-primary-700/40">
           <div className="flex items-start gap-2">
-            <Zap size={18} className="text-primary-600 flex-shrink-0 mt-0.5" />
+            <Zap size={18} className="text-primary-400 flex-shrink-0 mt-0.5" />
             <div>
-              <p className="text-xs font-bold text-secondary-900 mb-1">Upgrade Plan</p>
-              <p className="text-xs text-secondary-600 mb-2">Get premium features and priority support</p>
-              <button className="text-xs font-bold text-primary-600 hover:text-primary-700 transition-colors">
+              <p className="text-xs font-bold text-white mb-1">Upgrade Plan</p>
+              <p className="text-xs text-secondary-400 mb-2">Get premium features and priority support</p>
+              <button className="text-xs font-bold text-primary-400 hover:text-primary-300 transition-colors">
                 Learn more →
               </button>
             </div>

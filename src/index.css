@@ -2,27 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Dark-mode class applied globally ── */
+:root {
+  color-scheme: dark;
+}
+
 /* Modern base styles */
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-gradient-to-br from-slate-50 via-white to-slate-50;
+    @apply bg-secondary-950 text-secondary-100;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 
   h1 {
-    @apply text-3xl font-bold text-secondary-900;
+    @apply text-3xl font-bold text-white;
   }
 
   h2 {
-    @apply text-2xl font-bold text-secondary-900;
+    @apply text-2xl font-bold text-white;
   }
 
   h3 {
-    @apply text-lg font-semibold text-secondary-900;
+    @apply text-lg font-semibold text-secondary-100;
   }
 
   p {
-    @apply text-secondary-700;
+    @apply text-secondary-400;
   }
 }
 
@@ -32,8 +41,9 @@
     @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
   }
 
+  /* Dark glass card */
   .card-glass {
-    @apply bg-white/80 backdrop-blur-md border border-white/20 rounded-xl;
+    @apply bg-secondary-900/80 backdrop-blur-md border border-secondary-700/50 rounded-xl;
   }
 
   .gradient-primary {
@@ -53,28 +63,29 @@
   }
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Custom scrollbar */
+/* Custom dark scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-slate-100 rounded-full;
+  background: #0f172a;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-primary-400 rounded-full hover:bg-primary-500;
+  background: #334155;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0ea5e9;
 }
 
 /* Selection color */
 ::selection {
-  @apply bg-primary-200 text-primary-900;
+  @apply bg-primary-600/50 text-white;
 }
 
 /* Loading animation */
@@ -92,9 +103,21 @@ html {
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0,
-    rgba(255, 255, 255, 0.2) 20%,
-    rgba(255, 255, 255, 0.5) 60%,
+    rgba(255, 255, 255, 0.04) 20%,
+    rgba(255, 255, 255, 0.08) 60%,
     rgba(255, 255, 255, 0)
   );
   background-size: 1000px 100%;
+}
+
+/* Glow utility */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.25);
+}
+
+/* Subtle grid background pattern */
+.bg-grid {
+  background-image: linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
 }

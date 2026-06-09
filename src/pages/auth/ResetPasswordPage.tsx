@@ -4,6 +4,7 @@ import { Lock } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
+import { Card, CardBody } from '../../components/ui/Card';
 
 export const ResetPasswordPage: React.FC = () => {
   const [password, setPassword] = useState('');
@@ -40,13 +41,13 @@ export const ResetPasswordPage: React.FC = () => {
   
   if (!token) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-        <div className="sm:mx-auto sm:w-full sm:max-w-md">
+      <div className="min-h-screen bg-secondary-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden bg-grid">
+        <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
           <div className="text-center">
-            <h2 className="text-3xl font-extrabold text-gray-900">
+            <h2 className="text-3xl font-extrabold text-white">
               Invalid reset link
             </h2>
-            <p className="mt-2 text-sm text-gray-600">
+            <p className="mt-2 text-sm text-secondary-400">
               This password reset link is invalid or has expired.
             </p>
             <Button
@@ -62,50 +63,52 @@ export const ResetPasswordPage: React.FC = () => {
   }
   
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="text-center">
-          <Lock className="mx-auto h-12 w-12 text-primary-600" />
-          <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
-            Reset your password
-          </h2>
-          <p className="mt-2 text-sm text-gray-600">
-            Enter your new password below
-          </p>
-        </div>
+    <div className="min-h-screen bg-secondary-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden bg-grid">
+      <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 text-center">
+        <Lock className="mx-auto h-12 w-12 text-primary-400" />
+        <h2 className="mt-6 text-3xl font-extrabold text-white">
+          Reset your password
+        </h2>
+        <p className="mt-2 text-sm text-secondary-400 mb-6">
+          Enter your new password below
+        </p>
         
-        <div className="mt-8 bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
-          <form className="space-y-6" onSubmit={handleSubmit}>
-            <Input
-              label="New password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              fullWidth
-              startAdornment={<Lock size={18} />}
-            />
-            
-            <Input
-              label="Confirm new password"
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              required
-              fullWidth
-              startAdornment={<Lock size={18} />}
-              error={password !== confirmPassword ? 'Passwords do not match' : undefined}
-            />
-            
-            <Button
-              type="submit"
-              fullWidth
-              isLoading={isLoading}
-            >
-              Reset password
-            </Button>
-          </form>
-        </div>
+        <Card className="shadow-2xl border border-secondary-800 bg-secondary-900/90 backdrop-blur-sm text-left">
+          <CardBody className="p-8">
+            <form className="space-y-6" onSubmit={handleSubmit}>
+              <Input
+                label="New password"
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                fullWidth
+                startAdornment={<Lock size={18} />}
+              />
+              
+              <Input
+                label="Confirm new password"
+                type="password"
+                placeholder="••••••••"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                required
+                fullWidth
+                startAdornment={<Lock size={18} />}
+                error={password !== confirmPassword ? 'Passwords do not match' : undefined}
+              />
+              
+              <Button
+                type="submit"
+                fullWidth
+                isLoading={isLoading}
+              >
+                Reset password
+              </Button>
+            </form>
+          </CardBody>
+        </Card>
       </div>
     </div>
   );

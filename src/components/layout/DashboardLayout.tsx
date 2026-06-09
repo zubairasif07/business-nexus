@@ -9,8 +9,11 @@ export const DashboardLayout: React.FC = () => {
   
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-600"></div>
+      <div className="min-h-screen flex items-center justify-center bg-secondary-950">
+        <div className="flex flex-col items-center gap-4">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500"></div>
+          <p className="text-secondary-400 text-sm animate-pulse">Loading Nexus...</p>
+        </div>
       </div>
     );
   }
@@ -20,7 +23,7 @@ export const DashboardLayout: React.FC = () => {
   }
   
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-secondary-950 flex flex-col bg-grid">
       <Navbar />
       
       <div className="flex-1 flex overflow-hidden">

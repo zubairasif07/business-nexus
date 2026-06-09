@@ -25,7 +25,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   // Modern base styles with better transitions and focus states
-  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-lg transition-smooth focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-95';
+  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-lg transition-smooth focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-secondary-950 active:scale-95';
   
   // Size styles - modern sizing
   const sizeStyles = {
@@ -38,16 +38,16 @@ export const Button: React.FC<ButtonProps> = ({
   
   // Modern variant styles with better contrast and subtle gradients
   const variantStyles = {
-    primary: 'bg-gradient-to-r from-primary-600 to-primary-500 text-white hover:from-primary-700 hover:to-primary-600 focus:ring-primary-300 shadow-md hover:shadow-lg',
-    secondary: 'bg-secondary-700 text-white hover:bg-secondary-800 focus:ring-secondary-300 shadow-sm hover:shadow-md',
-    accent: 'bg-gradient-to-r from-accent-600 to-accent-500 text-white hover:from-accent-700 hover:to-accent-600 focus:ring-accent-300 shadow-md hover:shadow-lg',
-    outline: 'border-2 border-primary-300 bg-white text-primary-700 hover:bg-primary-50 focus:ring-primary-300 hover:border-primary-400',
-    ghost: 'bg-transparent text-secondary-700 hover:bg-secondary-100 focus:ring-primary-300 hover:text-secondary-900',
-    soft: 'bg-primary-100 text-primary-700 hover:bg-primary-200 focus:ring-primary-300',
-    link: 'bg-transparent text-primary-600 hover:text-primary-700 hover:underline focus:ring-primary-300 p-0',
-    success: 'bg-success-600 text-white hover:bg-success-700 focus:ring-success-300 shadow-md hover:shadow-lg',
-    warning: 'bg-warning-600 text-white hover:bg-warning-700 focus:ring-warning-300 shadow-md hover:shadow-lg',
-    error: 'bg-error-600 text-white hover:bg-error-700 focus:ring-error-300 shadow-md hover:shadow-lg',
+    primary: 'bg-gradient-to-r from-primary-600 to-primary-500 text-white hover:from-primary-500 hover:to-primary-450 focus:ring-primary-500/50 shadow-md hover:shadow-lg shadow-primary-500/10',
+    secondary: 'bg-secondary-800 text-white hover:bg-secondary-700 focus:ring-secondary-650 shadow-sm border border-secondary-750',
+    accent: 'bg-gradient-to-r from-accent-600 to-accent-500 text-white hover:from-accent-500 hover:to-accent-450 focus:ring-accent-500/50 shadow-md hover:shadow-lg shadow-accent-500/10',
+    outline: 'border-2 border-primary-500/30 bg-transparent text-primary-400 hover:bg-primary-500/10 hover:border-primary-500/50 focus:ring-primary-500/50',
+    ghost: 'bg-transparent text-secondary-400 hover:bg-secondary-800/80 focus:ring-secondary-800 hover:text-white',
+    soft: 'bg-primary-950/40 border border-primary-800/20 text-primary-400 hover:bg-primary-950/80 focus:ring-primary-500/30',
+    link: 'bg-transparent text-primary-400 hover:text-primary-300 hover:underline focus:ring-primary-500/50 p-0',
+    success: 'bg-success-600 text-white hover:bg-success-500 focus:ring-success-500/50 shadow-md',
+    warning: 'bg-warning-600 text-white hover:bg-warning-500 focus:ring-warning-500/50 shadow-md',
+    error: 'bg-error-600 text-white hover:bg-error-500 focus:ring-error-500/50 shadow-md',
   };
   
   // Loading and disabled states

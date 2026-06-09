@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Menu, X, Bell, MessageCircle, User, LogOut, Building2, CircleDollarSign, Settings } from 'lucide-react';
+import { Menu, X, Bell, MessageCircle, LogOut, Building2, CircleDollarSign, Settings } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Avatar } from '../ui/Avatar';
 import { Button } from '../ui/Button';
@@ -46,7 +46,7 @@ export const Navbar: React.FC = () => {
   ];
   
   return (
-    <nav className="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <nav className="bg-secondary-900 border-b border-secondary-800 sticky top-0 z-50 shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo and brand */}
@@ -58,7 +58,7 @@ export const Navbar: React.FC = () => {
                   <path d="M16 21V5C16 3.89543 15.1046 3 14 3H10C8.89543 3 8 3.89543 8 5V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
-              <span className="text-xl font-bold bg-gradient-to-r from-secondary-900 to-secondary-700 bg-clip-text text-transparent">Nexus</span>
+              <span className="text-xl font-bold bg-gradient-to-r from-white to-secondary-200 bg-clip-text text-transparent">Nexus</span>
             </Link>
           </div>
           
@@ -70,14 +70,14 @@ export const Navbar: React.FC = () => {
                   <Link
                     key={index}
                     to={link.path}
-                    className="inline-flex items-center px-4 py-2 text-sm font-medium text-secondary-700 hover:text-primary-600 hover:bg-slate-50 rounded-lg transition-smooth"
+                    className="inline-flex items-center px-4 py-2 text-sm font-medium text-secondary-300 hover:text-white hover:bg-secondary-800 rounded-lg transition-smooth"
                   >
                     <span className="mr-2">{link.icon}</span>
                     {link.text}
                   </Link>
                 ))}
                 
-                <Link to="/settings" className="inline-flex items-center px-4 py-2 text-sm font-medium text-secondary-700 hover:text-primary-600 hover:bg-slate-50 rounded-lg transition-smooth">
+                <Link to="/settings" className="inline-flex items-center px-4 py-2 text-sm font-medium text-secondary-300 hover:text-white hover:bg-secondary-800 rounded-lg transition-smooth">
                   <Settings size={18} className="mr-2" />
                   Settings
                 </Link>
@@ -88,13 +88,13 @@ export const Navbar: React.FC = () => {
           {/* Right section */}
           <div className="hidden lg:flex lg:items-center lg:space-x-4">
             {user ? (
-              <div className="flex items-center space-x-4 pl-4 border-l border-slate-200">
-                <button className="relative p-2 text-secondary-700 hover:bg-slate-100 rounded-lg transition-smooth">
+              <div className="flex items-center space-x-4 pl-4 border-l border-secondary-800">
+                <button className="relative p-2 text-secondary-350 hover:bg-secondary-800 rounded-lg transition-smooth hover:text-white">
                   <Bell size={20} />
                   <span className="absolute top-1 right-1 w-2 h-2 bg-error-500 rounded-full"></span>
                 </button>
                 
-                <Link to={profileRoute} className="flex items-center space-x-3 hover:bg-slate-50 px-3 py-2 rounded-lg transition-smooth">
+                <Link to={profileRoute} className="flex items-center space-x-3 hover:bg-secondary-800 px-3 py-2 rounded-lg transition-smooth">
                   <Avatar
                     src={user.avatarUrl}
                     alt={user.name}
@@ -102,8 +102,8 @@ export const Navbar: React.FC = () => {
                     status={user.isOnline ? 'online' : 'offline'}
                   />
                   <div className="text-left">
-                    <p className="text-sm font-semibold text-secondary-900">{user.name}</p>
-                    <p className="text-xs text-secondary-500 capitalize">{user.role}</p>
+                    <p className="text-sm font-semibold text-white">{user.name}</p>
+                    <p className="text-xs text-secondary-400 capitalize">{user.role}</p>
                   </div>
                 </Link>
                 
@@ -112,7 +112,7 @@ export const Navbar: React.FC = () => {
                   size="sm"
                   onClick={handleLogout}
                   leftIcon={<LogOut size={16} />}
-                  className="text-secondary-700"
+                  className="text-secondary-300 hover:text-white hover:bg-secondary-800"
                 >
                   Logout
                 </Button>
@@ -133,7 +133,7 @@ export const Navbar: React.FC = () => {
           <div className="lg:hidden flex items-center space-x-2">
             <button
               onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 rounded-lg text-secondary-700 hover:bg-slate-100 focus:outline-none transition-smooth"
+              className="inline-flex items-center justify-center p-2 rounded-lg text-secondary-300 hover:bg-secondary-800 focus:outline-none transition-smooth"
             >
               {isMenuOpen ? (
                 <X className="h-6 w-6" />
@@ -147,12 +147,12 @@ export const Navbar: React.FC = () => {
       
       {/* Mobile menu */}
       {isMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-slate-200 animate-fade-in">
+        <div className="lg:hidden bg-secondary-900 border-t border-secondary-800 animate-fade-in">
           <div className="px-4 pt-4 pb-4 space-y-3">
             {user ? (
               <>
                 {/* User info */}
-                <Link to={profileRoute} className="flex items-center space-x-3 px-4 py-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-smooth" onClick={() => setIsMenuOpen(false)}>
+                <Link to={profileRoute} className="flex items-center space-x-3 px-4 py-3 bg-secondary-800/50 rounded-lg hover:bg-secondary-800 transition-smooth" onClick={() => setIsMenuOpen(false)}>
                   <Avatar
                     src={user.avatarUrl}
                     alt={user.name}
@@ -160,18 +160,18 @@ export const Navbar: React.FC = () => {
                     status={user.isOnline ? 'online' : 'offline'}
                   />
                   <div>
-                    <p className="text-sm font-semibold text-secondary-900">{user.name}</p>
-                    <p className="text-xs text-secondary-500 capitalize">{user.role}</p>
+                    <p className="text-sm font-semibold text-white">{user.name}</p>
+                    <p className="text-xs text-secondary-400 capitalize">{user.role}</p>
                   </div>
                 </Link>
                 
                 {/* Navigation links */}
-                <div className="space-y-1 border-t border-slate-200 pt-3">
+                <div className="space-y-1 border-t border-secondary-800 pt-3">
                   {navLinks.map((link, index) => (
                     <Link
                       key={index}
                       to={link.path}
-                      className="flex items-center px-4 py-3 text-sm font-medium text-secondary-700 hover:text-primary-600 hover:bg-slate-50 rounded-lg transition-smooth"
+                      className="flex items-center px-4 py-3 text-sm font-medium text-secondary-300 hover:text-white hover:bg-secondary-800 rounded-lg transition-smooth"
                       onClick={() => setIsMenuOpen(false)}
                     >
                       <span className="mr-3">{link.icon}</span>
@@ -181,7 +181,7 @@ export const Navbar: React.FC = () => {
                   
                   <Link
                     to="/settings"
-                    className="flex items-center px-4 py-3 text-sm font-medium text-secondary-700 hover:text-primary-600 hover:bg-slate-50 rounded-lg transition-smooth"
+                    className="flex items-center px-4 py-3 text-sm font-medium text-secondary-300 hover:text-white hover:bg-secondary-800 rounded-lg transition-smooth"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     <Settings size={18} className="mr-3" />
@@ -195,7 +195,7 @@ export const Navbar: React.FC = () => {
                     handleLogout();
                     setIsMenuOpen(false);
                   }}
-                  className="flex w-full items-center justify-center px-4 py-3 text-sm font-medium text-error-600 hover:bg-error-50 rounded-lg transition-smooth border border-error-200"
+                  className="flex w-full items-center justify-center px-4 py-3 text-sm font-medium text-error-400 hover:bg-error-950/30 rounded-lg transition-smooth border border-error-900/50"
                 >
                   <LogOut size={18} className="mr-2" />
                   Logout

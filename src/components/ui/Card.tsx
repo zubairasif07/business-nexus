@@ -16,12 +16,12 @@ export const Card: React.FC<CardProps> = ({
   variant = 'default',
 }) => {
   const variantClass = {
-    default: 'bg-white border border-slate-200',
-    subtle: 'bg-slate-50 border border-slate-100',
-    gradient: 'bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200',
+    default: 'bg-secondary-900 border border-secondary-800/80',
+    subtle: 'bg-secondary-950/40 border border-secondary-900/60',
+    gradient: 'bg-gradient-to-br from-secondary-900 to-secondary-950 border border-secondary-800',
   }[variant];
 
-  const hoverableClass = hoverable ? 'hover:shadow-lg hover:border-primary-200 transform hover:-translate-y-0.5 transition-smooth cursor-pointer' : '';
+  const hoverableClass = hoverable ? 'hover:shadow-lg hover:border-primary-500/30 transform hover:-translate-y-0.5 transition-smooth cursor-pointer hover:shadow-primary-500/5' : '';
   const clickableClass = onClick ? 'cursor-pointer' : '';
   
   return (
@@ -45,7 +45,7 @@ export const CardHeader: React.FC<CardHeaderProps> = ({
   className = '',
   gradient = false,
 }) => {
-  const bgClass = gradient ? 'bg-gradient-to-r from-slate-700 to-slate-600 text-white' : 'bg-slate-50 border-b border-slate-200';
+  const bgClass = gradient ? 'bg-gradient-to-r from-secondary-800 to-secondary-900 text-white' : 'bg-secondary-900/50 border-b border-secondary-800/80';
   return (
     <div className={`px-6 py-5 ${bgClass} ${className}`}>
       {children}
@@ -79,7 +79,7 @@ export const CardFooter: React.FC<CardFooterProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`px-6 py-4 border-t border-slate-200 bg-slate-50 ${className}`}>
+    <div className={`px-6 py-4 border-t border-secondary-800 bg-secondary-900/30 ${className}`}>
       {children}
     </div>
   );

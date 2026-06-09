@@ -1,34 +1,55 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Users, MessageSquare, Zap, TrendingUp, AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Users, MessageSquare, Zap, TrendingUp, AlertCircle, ArrowRight } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Card, CardBody, CardHeader } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { CollaborationRequestCard } from '../../components/collaboration/CollaborationRequestCard';
 import { InvestorCard } from '../../components/investor/InvestorCard';
 import { useAuth } from '../../context/AuthContext';
-import { CollaborationRequest } from '../../types';
-import { getRequestsForEntrepreneur } from '../../data/collaborationRequests';
-import { investors } from '../../data/users';
+import { api } from '../../services/api';
+import { CollaborationRequest, Investor } from '../../types';
 
 export const EntrepreneurDashboard: React.FC = () => {
   const { user } = useAuth();
   const [collaborationRequests, setCollaborationRequests] = useState<CollaborationRequest[]>([]);
-  const [recommendedInvestors, setRecommendedInvestors] = useState(investors.slice(0, 3));
+  const [recommendedInvestors, setRecommendedInvestors] = useState<Investor[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   
   useEffect(() => {
+    const fetchDashboardData = async () => {
+      try {
+        setIsLoading(true);
+        // Fetch collaboration requests
+        const reqResponse = await api.get('/collaboration-requests');
+        setCollaborationRequests(reqResponse.data);
+        
+        // Fetch recommended investors (first 3)
+        const usersResponse = await api.get('/users');
+        setRecommendedInvestors(usersResponse.data.slice(0, 3));
+      } catch (err) {
+        console.error('Error loading entrepreneur dashboard data', err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
     if (user) {
-      const requests = getRequestsForEntrepreneur(user.id);
-      setCollaborationRequests(requests);
+      fetchDashboardData();
     }
   }, [user]);
   
-  const handleRequestStatusUpdate = (requestId: string, status: 'accepted' | 'rejected') => {
-    setCollaborationRequests(prevRequests => 
-      prevRequests.map(req => 
-        req.id === requestId ? { ...req, status } : req
-      )
-    );
+  const handleRequestStatusUpdate = async (requestId: string, status: 'accepted' | 'rejected') => {
+    try {
+      await api.put(`/collaboration-requests/${requestId}`, { status });
+      setCollaborationRequests(prevRequests => 
+        prevRequests.map(req => 
+          req.id === requestId ? { ...req, status } : req
+        )
+      );
+    } catch (err) {
+      console.error('Failed to update request status', err);
+    }
   };
   
   if (!user) return null;
@@ -41,8 +62,8 @@ export const EntrepreneurDashboard: React.FC = () => {
       {/* Header Section */}
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
-          <h1 className="text-4xl font-bold text-secondary-900 mb-2">Welcome back, {user.name.split(' ')[0]}!</h1>
-          <p className="text-secondary-600 text-lg">Track your startup progress and manage investor connections</p>
+          <h1 className="text-4xl font-bold text-white mb-2">Welcome back, {user.name.split(' ')[0]}!</h1>
+          <p className="text-secondary-400 text-lg">Track your startup progress and manage investor connections</p>
         </div>
         
         <Link to="/investors">
@@ -59,11 +80,13 @@ export const EntrepreneurDashboard: React.FC = () => {
           <CardBody>
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-secondary-600 mb-1">Pending Requests</p>
-                <h3 className="text-3xl font-bold text-secondary-900">{pendingRequests.length}</h3>
+                <p className="text-sm font-medium text-secondary-400 mb-1">Pending Requests</p>
+                <h3 className="text-3xl font-bold text-white">
+                  {isLoading ? '...' : pendingRequests.length}
+                </h3>
               </div>
-              <div className="p-3 bg-primary-100 rounded-xl">
-                <MessageSquare size={24} className="text-primary-600" />
+              <div className="p-3 bg-primary-950/40 border border-primary-850/30 rounded-xl">
+                <MessageSquare size={24} className="text-primary-400" />
               </div>
             </div>
             <p className="text-xs text-secondary-500 mt-3">Awaiting your decision</p>
@@ -75,11 +98,13 @@ export const EntrepreneurDashboard: React.FC = () => {
           <CardBody>
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-secondary-600 mb-1">Active Connections</p>
-                <h3 className="text-3xl font-bold text-secondary-900">{acceptedRequests.length}</h3>
+                <p className="text-sm font-medium text-secondary-400 mb-1">Active Connections</p>
+                <h3 className="text-3xl font-bold text-white">
+                  {isLoading ? '...' : acceptedRequests.length}
+                </h3>
               </div>
-              <div className="p-3 bg-accent-100 rounded-xl">
-                <Users size={24} className="text-accent-600" />
+              <div className="p-3 bg-accent-950/40 border border-accent-850/30 rounded-xl">
+                <Users size={24} className="text-accent-400" />
               </div>
             </div>
             <p className="text-xs text-secondary-500 mt-3">Approved collaborations</p>
@@ -91,11 +116,11 @@ export const EntrepreneurDashboard: React.FC = () => {
           <CardBody>
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-secondary-600 mb-1">Profile Views</p>
-                <h3 className="text-3xl font-bold text-secondary-900">24</h3>
+                <p className="text-sm font-medium text-secondary-400 mb-1">Profile Views</p>
+                <h3 className="text-3xl font-bold text-white">24</h3>
               </div>
-              <div className="p-3 bg-success-100 rounded-xl">
-                <TrendingUp size={24} className="text-success-600" />
+              <div className="p-3 bg-success-950/40 border border-success-850/30 rounded-xl">
+                <TrendingUp size={24} className="text-success-400" />
               </div>
             </div>
             <p className="text-xs text-secondary-500 mt-3">This month</p>
@@ -121,15 +146,15 @@ export const EntrepreneurDashboard: React.FC = () => {
           <Card>
             <CardHeader className="flex flex-col sm:flex-row justify-between sm:items-center gap-3 pb-4">
               <div>
-                <h2 className="text-xl font-bold text-secondary-900">Collaboration Requests</h2>
-                <p className="text-sm text-secondary-600 mt-1">Manage investor inquiries</p>
+                <h2 className="text-xl font-bold text-white">Collaboration Requests</h2>
+                <p className="text-sm text-secondary-450 mt-1">Manage investor inquiries</p>
               </div>
               <Badge variant="primary" className="w-fit">
-                {pendingRequests.length} Pending
+                {isLoading ? '...' : pendingRequests.length} Pending
               </Badge>
             </CardHeader>
             
-            <CardBody className="border-t border-slate-200">
+            <CardBody className="border-t border-secondary-800">
               {collaborationRequests.length > 0 ? (
                 <div className="space-y-3">
                   {collaborationRequests.map((request, index) => (
@@ -141,12 +166,12 @@ export const EntrepreneurDashboard: React.FC = () => {
                     </div>
                   ))}
                 </div>
-              ) : (
+              ) : !isLoading ? (
                 <div className="text-center py-12">
-                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-50 mb-4">
-                    <AlertCircle size={32} className="text-primary-400" />
+                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-secondary-950 border border-secondary-800 mb-4">
+                    <AlertCircle size={32} className="text-secondary-650" />
                   </div>
-                  <p className="text-secondary-700 font-semibold mb-1">No requests yet</p>
+                  <p className="text-secondary-200 font-semibold mb-1">No requests yet</p>
                   <p className="text-sm text-secondary-500">Interested investors will send collaboration requests here</p>
                   <Link to="/investors" className="inline-block mt-4">
                     <Button variant="soft" size="sm">
@@ -154,7 +179,7 @@ export const EntrepreneurDashboard: React.FC = () => {
                     </Button>
                   </Link>
                 </div>
-              )}
+              ) : null}
             </CardBody>
           </Card>
         </div>
@@ -165,15 +190,15 @@ export const EntrepreneurDashboard: React.FC = () => {
           <Card>
             <CardHeader className="flex items-center justify-between pb-4">
               <div>
-                <h3 className="text-lg font-bold text-secondary-900">Top Investors</h3>
-                <p className="text-sm text-secondary-600 mt-1">Curated for you</p>
+                <h3 className="text-lg font-bold text-white">Top Investors</h3>
+                <p className="text-sm text-secondary-455 mt-1">Curated for you</p>
               </div>
-              <Link to="/investors" className="text-primary-600 hover:text-primary-700">
+              <Link to="/investors" className="text-primary-400 hover:text-primary-300">
                 <ArrowRight size={20} />
               </Link>
             </CardHeader>
             
-            <CardBody className="space-y-3 border-t border-slate-200">
+            <CardBody className="space-y-3 border-t border-secondary-800">
               {recommendedInvestors.map((investor, index) => (
                 <div key={investor.id} className="animate-slide-in" style={{ animationDelay: `${index * 50}ms` }}>
                   <InvestorCard
@@ -191,13 +216,13 @@ export const EntrepreneurDashboard: React.FC = () => {
           </Card>
 
           {/* Quick Tips Card */}
-          <Card className="bg-gradient-to-br from-accent-50 to-primary-50 border-accent-200">
+          <Card className="bg-gradient-to-br from-accent-950/20 to-primary-950/20 border border-accent-900/30">
             <CardBody>
               <div className="flex items-start gap-3">
-                <Zap size={20} className="text-accent-600 flex-shrink-0 mt-1" />
+                <Zap size={20} className="text-accent-400 flex-shrink-0 mt-1" />
                 <div>
-                  <p className="font-semibold text-secondary-900 mb-1">Pro Tip</p>
-                  <p className="text-sm text-secondary-700">Complete your profile to increase visibility among investors</p>
+                  <p className="font-semibold text-white mb-1">Pro Tip</p>
+                  <p className="text-sm text-secondary-400">Complete your profile to increase visibility among investors</p>
                 </div>
               </div>
             </CardBody>
