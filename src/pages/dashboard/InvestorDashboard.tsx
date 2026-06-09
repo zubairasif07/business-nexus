@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Users, PieChart, Filter, Search, PlusCircle } from 'lucide-react';
+import { Users, BarChart3, Filter, Search, Zap, TrendingUp } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Card, CardBody, CardHeader } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
@@ -18,30 +18,24 @@ export const InvestorDashboard: React.FC = () => {
   
   if (!user) return null;
   
-  // Get collaboration requests sent by this investor
   const sentRequests = getRequestsFromInvestor(user.id);
   const requestedEntrepreneurIds = sentRequests.map(req => req.entrepreneurId);
   
-  // Filter entrepreneurs based on search and industry filters
   const filteredEntrepreneurs = entrepreneurs.filter(entrepreneur => {
-    // Search filter
     const matchesSearch = searchQuery === '' || 
       entrepreneur.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       entrepreneur.startupName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       entrepreneur.industry.toLowerCase().includes(searchQuery.toLowerCase()) ||
       entrepreneur.pitchSummary.toLowerCase().includes(searchQuery.toLowerCase());
     
-    // Industry filter
     const matchesIndustry = selectedIndustries.length === 0 || 
       selectedIndustries.includes(entrepreneur.industry);
     
     return matchesSearch && matchesIndustry;
   });
   
-  // Get unique industries for filter
   const industries = Array.from(new Set(entrepreneurs.map(e => e.industry)));
   
-  // Toggle industry selection
   const toggleIndustry = (industry: string) => {
     setSelectedIndustries(prevSelected => 
       prevSelected.includes(industry)
@@ -51,136 +45,144 @@ export const InvestorDashboard: React.FC = () => {
   };
   
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-8 animate-fade-in pb-12">
+      {/* Header Section */}
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Discover Startups</h1>
-          <p className="text-gray-600">Find and connect with promising entrepreneurs</p>
+          <h1 className="text-4xl font-bold text-secondary-900 mb-2">Discover Opportunities</h1>
+          <p className="text-secondary-600 text-lg">Explore promising startups and make strategic investments</p>
         </div>
         
         <Link to="/entrepreneurs">
-          <Button
-            leftIcon={<PlusCircle size={18} />}
-          >
+          <Button size="lg" leftIcon={<Zap size={20} />}>
             View All Startups
           </Button>
         </Link>
       </div>
-      
-      {/* Filters and search */}
-      <div className="flex flex-col md:flex-row gap-4">
-        <div className="w-full md:w-2/3">
-          <Input
-            placeholder="Search startups, industries, or keywords..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            fullWidth
-            startAdornment={<Search size={18} />}
-          />
-        </div>
-        
-        <div className="w-full md:w-1/3">
-          <div className="flex items-center space-x-2">
-            <Filter size={18} className="text-gray-500" />
-            <span className="text-sm font-medium text-gray-700">Filter by:</span>
-            
-            <div className="flex flex-wrap gap-2">
-              {industries.map(industry => (
-                <Badge
-                  key={industry}
-                  variant={selectedIndustries.includes(industry) ? 'primary' : 'gray'}
-                  className="cursor-pointer"
-                  onClick={() => toggleIndustry(industry)}
-                >
-                  {industry}
-                </Badge>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      {/* Stats summary */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="bg-primary-50 border border-primary-100">
+
+      {/* Stats Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <Card variant="subtle" hoverable>
           <CardBody>
-            <div className="flex items-center">
-              <div className="p-3 bg-primary-100 rounded-full mr-4">
-                <Users size={20} className="text-primary-700" />
-              </div>
+            <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-primary-700">Total Startups</p>
-                <h3 className="text-xl font-semibold text-primary-900">{entrepreneurs.length}</h3>
+                <p className="text-sm font-medium text-secondary-600 mb-1">Total Startups</p>
+                <h3 className="text-3xl font-bold text-secondary-900">{entrepreneurs.length}</h3>
+              </div>
+              <div className="p-3 bg-primary-100 rounded-xl">
+                <Users size={24} className="text-primary-600" />
               </div>
             </div>
+            <p className="text-xs text-secondary-500 mt-3">Active opportunities</p>
           </CardBody>
         </Card>
         
-        <Card className="bg-secondary-50 border border-secondary-100">
+        <Card variant="subtle" hoverable>
           <CardBody>
-            <div className="flex items-center">
-              <div className="p-3 bg-secondary-100 rounded-full mr-4">
-                <PieChart size={20} className="text-secondary-700" />
-              </div>
+            <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-secondary-700">Industries</p>
-                <h3 className="text-xl font-semibold text-secondary-900">{industries.length}</h3>
+                <p className="text-sm font-medium text-secondary-600 mb-1">Industries</p>
+                <h3 className="text-3xl font-bold text-secondary-900">{industries.length}</h3>
+              </div>
+              <div className="p-3 bg-accent-100 rounded-xl">
+                <BarChart3 size={24} className="text-accent-600" />
               </div>
             </div>
+            <p className="text-xs text-secondary-500 mt-3">Diverse sectors</p>
           </CardBody>
         </Card>
         
-        <Card className="bg-accent-50 border border-accent-100">
+        <Card variant="subtle" hoverable>
           <CardBody>
-            <div className="flex items-center">
-              <div className="p-3 bg-accent-100 rounded-full mr-4">
-                <Users size={20} className="text-accent-700" />
-              </div>
+            <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-accent-700">Your Connections</p>
-                <h3 className="text-xl font-semibold text-accent-900">
+                <p className="text-sm font-medium text-secondary-600 mb-1">Active Connections</p>
+                <h3 className="text-3xl font-bold text-secondary-900">
                   {sentRequests.filter(req => req.status === 'accepted').length}
                 </h3>
               </div>
+              <div className="p-3 bg-success-100 rounded-xl">
+                <TrendingUp size={24} className="text-success-600" />
+              </div>
             </div>
+            <p className="text-xs text-secondary-500 mt-3">Your portfolio</p>
           </CardBody>
         </Card>
       </div>
-      
-      {/* Entrepreneurs grid */}
-      <div>
-        <Card>
-          <CardHeader>
-            <h2 className="text-lg font-medium text-gray-900">Featured Startups</h2>
-          </CardHeader>
-          
-          <CardBody>
-            {filteredEntrepreneurs.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredEntrepreneurs.map(entrepreneur => (
-                  <EntrepreneurCard
-                    key={entrepreneur.id}
-                    entrepreneur={entrepreneur}
-                  />
+
+      {/* Search and Filters */}
+      <Card>
+        <CardBody className="space-y-4">
+          <div className="flex flex-col gap-4">
+            <div>
+              <label className="block text-sm font-semibold text-secondary-900 mb-2">Search Startups</label>
+              <Input
+                placeholder="Search by name, industry, or keywords..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                fullWidth
+                startAdornment={<Search size={18} />}
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-semibold text-secondary-900 mb-3">Filter by Industry</label>
+              <div className="flex flex-wrap gap-2">
+                {industries.map(industry => (
+                  <Badge
+                    key={industry}
+                    variant={selectedIndustries.includes(industry) ? 'primary' : 'gray'}
+                    className="cursor-pointer hover:shadow-md transition-smooth"
+                    onClick={() => toggleIndustry(industry)}
+                  >
+                    {industry}
+                  </Badge>
                 ))}
               </div>
-            ) : (
-              <div className="text-center py-8">
-                <p className="text-gray-600">No startups match your filters</p>
-                <Button 
-                  variant="outline" 
-                  className="mt-2"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setSelectedIndustries([]);
-                  }}
-                >
-                  Clear filters
-                </Button>
+            </div>
+          </div>
+        </CardBody>
+      </Card>
+      
+      {/* Entrepreneurs Grid */}
+      <div>
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-secondary-900 mb-2">Featured Startups</h2>
+          <p className="text-secondary-600">
+            {filteredEntrepreneurs.length} startup{filteredEntrepreneurs.length !== 1 ? 's' : ''} found
+          </p>
+        </div>
+
+        {filteredEntrepreneurs.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredEntrepreneurs.map((entrepreneur, index) => (
+              <div key={entrepreneur.id} className="animate-slide-in" style={{ animationDelay: `${index * 50}ms` }}>
+                <EntrepreneurCard
+                  entrepreneur={entrepreneur}
+                />
               </div>
-            )}
-          </CardBody>
-        </Card>
+            ))}
+          </div>
+        ) : (
+          <Card className="text-center">
+            <CardBody className="py-16">
+              <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-50 mb-4">
+                <Search size={32} className="text-primary-400" />
+              </div>
+              <p className="text-secondary-700 font-semibold mb-2">No startups found</p>
+              <p className="text-sm text-secondary-500 mb-6">Try adjusting your search or filters</p>
+              <Button 
+                variant="soft" 
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedIndustries([]);
+                }}
+              >
+                Clear All Filters
+              </Button>
+            </CardBody>
+          </Card>
+        )}
       </div>
     </div>
   );

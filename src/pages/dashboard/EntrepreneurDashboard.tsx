@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Users, Bell, Calendar, TrendingUp, AlertCircle, PlusCircle } from 'lucide-react';
+import { Users, MessageSquare, Zap, TrendingUp, AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Card, CardBody, CardHeader } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
@@ -18,7 +18,6 @@ export const EntrepreneurDashboard: React.FC = () => {
   
   useEffect(() => {
     if (user) {
-      // Load collaboration requests
       const requests = getRequestsForEntrepreneur(user.id);
       setCollaborationRequests(requests);
     }
@@ -35,136 +34,172 @@ export const EntrepreneurDashboard: React.FC = () => {
   if (!user) return null;
   
   const pendingRequests = collaborationRequests.filter(req => req.status === 'pending');
+  const acceptedRequests = collaborationRequests.filter(req => req.status === 'accepted');
   
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="flex justify-between items-center">
+    <div className="space-y-8 animate-fade-in pb-12">
+      {/* Header Section */}
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Welcome, {user.name}</h1>
-          <p className="text-gray-600">Here's what's happening with your startup today</p>
+          <h1 className="text-4xl font-bold text-secondary-900 mb-2">Welcome back, {user.name.split(' ')[0]}!</h1>
+          <p className="text-secondary-600 text-lg">Track your startup progress and manage investor connections</p>
         </div>
         
         <Link to="/investors">
-          <Button
-            leftIcon={<PlusCircle size={18} />}
-          >
+          <Button size="lg" leftIcon={<Zap size={20} />}>
             Find Investors
           </Button>
         </Link>
       </div>
       
-      {/* Summary cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="bg-primary-50 border border-primary-100">
+      {/* Summary Stats Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* Pending Requests */}
+        <Card variant="subtle" hoverable>
           <CardBody>
-            <div className="flex items-center">
-              <div className="p-3 bg-primary-100 rounded-full mr-4">
-                <Bell size={20} className="text-primary-700" />
-              </div>
+            <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-primary-700">Pending Requests</p>
-                <h3 className="text-xl font-semibold text-primary-900">{pendingRequests.length}</h3>
+                <p className="text-sm font-medium text-secondary-600 mb-1">Pending Requests</p>
+                <h3 className="text-3xl font-bold text-secondary-900">{pendingRequests.length}</h3>
+              </div>
+              <div className="p-3 bg-primary-100 rounded-xl">
+                <MessageSquare size={24} className="text-primary-600" />
               </div>
             </div>
+            <p className="text-xs text-secondary-500 mt-3">Awaiting your decision</p>
           </CardBody>
         </Card>
         
-        <Card className="bg-secondary-50 border border-secondary-100">
+        {/* Total Connections */}
+        <Card variant="subtle" hoverable>
           <CardBody>
-            <div className="flex items-center">
-              <div className="p-3 bg-secondary-100 rounded-full mr-4">
-                <Users size={20} className="text-secondary-700" />
-              </div>
+            <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-secondary-700">Total Connections</p>
-                <h3 className="text-xl font-semibold text-secondary-900">
-                  {collaborationRequests.filter(req => req.status === 'accepted').length}
-                </h3>
+                <p className="text-sm font-medium text-secondary-600 mb-1">Active Connections</p>
+                <h3 className="text-3xl font-bold text-secondary-900">{acceptedRequests.length}</h3>
+              </div>
+              <div className="p-3 bg-accent-100 rounded-xl">
+                <Users size={24} className="text-accent-600" />
               </div>
             </div>
+            <p className="text-xs text-secondary-500 mt-3">Approved collaborations</p>
           </CardBody>
         </Card>
         
-        <Card className="bg-accent-50 border border-accent-100">
+        {/* Profile Views */}
+        <Card variant="subtle" hoverable>
           <CardBody>
-            <div className="flex items-center">
-              <div className="p-3 bg-accent-100 rounded-full mr-4">
-                <Calendar size={20} className="text-accent-700" />
-              </div>
+            <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-accent-700">Upcoming Meetings</p>
-                <h3 className="text-xl font-semibold text-accent-900">2</h3>
+                <p className="text-sm font-medium text-secondary-600 mb-1">Profile Views</p>
+                <h3 className="text-3xl font-bold text-secondary-900">24</h3>
+              </div>
+              <div className="p-3 bg-success-100 rounded-xl">
+                <TrendingUp size={24} className="text-success-600" />
               </div>
             </div>
+            <p className="text-xs text-secondary-500 mt-3">This month</p>
           </CardBody>
         </Card>
-        
-        <Card className="bg-success-50 border border-success-100">
+
+        {/* Quick Action */}
+        <Card variant="gradient" hoverable className="bg-gradient-to-br from-primary-600 to-primary-500">
           <CardBody>
-            <div className="flex items-center">
-              <div className="p-3 bg-green-100 rounded-full mr-4">
-                <TrendingUp size={20} className="text-success-700" />
-              </div>
-              <div>
-                <p className="text-sm font-medium text-success-700">Profile Views</p>
-                <h3 className="text-xl font-semibold text-success-900">24</h3>
-              </div>
+            <div className="text-white">
+              <p className="text-sm font-medium mb-1 opacity-90">Completion Rate</p>
+              <h3 className="text-3xl font-bold mb-3">78%</h3>
+              <p className="text-xs opacity-75">Profile is 78% complete</p>
             </div>
           </CardBody>
         </Card>
       </div>
-      
+
+      {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Collaboration requests */}
-        <div className="lg:col-span-2 space-y-4">
+        {/* Collaboration Requests Section */}
+        <div className="lg:col-span-2">
           <Card>
-            <CardHeader className="flex justify-between items-center">
-              <h2 className="text-lg font-medium text-gray-900">Collaboration Requests</h2>
-              <Badge variant="primary">{pendingRequests.length} pending</Badge>
+            <CardHeader className="flex flex-col sm:flex-row justify-between sm:items-center gap-3 pb-4">
+              <div>
+                <h2 className="text-xl font-bold text-secondary-900">Collaboration Requests</h2>
+                <p className="text-sm text-secondary-600 mt-1">Manage investor inquiries</p>
+              </div>
+              <Badge variant="primary" className="w-fit">
+                {pendingRequests.length} Pending
+              </Badge>
             </CardHeader>
             
-            <CardBody>
+            <CardBody className="border-t border-slate-200">
               {collaborationRequests.length > 0 ? (
-                <div className="space-y-4">
-                  {collaborationRequests.map(request => (
-                    <CollaborationRequestCard
-                      key={request.id}
-                      request={request}
-                      onStatusUpdate={handleRequestStatusUpdate}
-                    />
+                <div className="space-y-3">
+                  {collaborationRequests.map((request, index) => (
+                    <div key={request.id} className="animate-slide-in" style={{ animationDelay: `${index * 50}ms` }}>
+                      <CollaborationRequestCard
+                        request={request}
+                        onStatusUpdate={handleRequestStatusUpdate}
+                      />
+                    </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-8">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 mb-4">
-                    <AlertCircle size={24} className="text-gray-500" />
+                <div className="text-center py-12">
+                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-50 mb-4">
+                    <AlertCircle size={32} className="text-primary-400" />
                   </div>
-                  <p className="text-gray-600">No collaboration requests yet</p>
-                  <p className="text-sm text-gray-500 mt-1">When investors are interested in your startup, their requests will appear here</p>
+                  <p className="text-secondary-700 font-semibold mb-1">No requests yet</p>
+                  <p className="text-sm text-secondary-500">Interested investors will send collaboration requests here</p>
+                  <Link to="/investors" className="inline-block mt-4">
+                    <Button variant="soft" size="sm">
+                      Browse Investors
+                    </Button>
+                  </Link>
                 </div>
               )}
             </CardBody>
           </Card>
         </div>
         
-        {/* Recommended investors */}
-        <div className="space-y-4">
+        {/* Recommended Investors Sidebar */}
+        <div className="space-y-6">
+          {/* Recommended Investors Card */}
           <Card>
-            <CardHeader className="flex justify-between items-center">
-              <h2 className="text-lg font-medium text-gray-900">Recommended Investors</h2>
-              <Link to="/investors" className="text-sm font-medium text-primary-600 hover:text-primary-500">
-                View all
+            <CardHeader className="flex items-center justify-between pb-4">
+              <div>
+                <h3 className="text-lg font-bold text-secondary-900">Top Investors</h3>
+                <p className="text-sm text-secondary-600 mt-1">Curated for you</p>
+              </div>
+              <Link to="/investors" className="text-primary-600 hover:text-primary-700">
+                <ArrowRight size={20} />
               </Link>
             </CardHeader>
             
-            <CardBody className="space-y-4">
-              {recommendedInvestors.map(investor => (
-                <InvestorCard
-                  key={investor.id}
-                  investor={investor}
-                  showActions={false}
-                />
+            <CardBody className="space-y-3 border-t border-slate-200">
+              {recommendedInvestors.map((investor, index) => (
+                <div key={investor.id} className="animate-slide-in" style={{ animationDelay: `${index * 50}ms` }}>
+                  <InvestorCard
+                    investor={investor}
+                    showActions={false}
+                  />
+                </div>
               ))}
+              <Link to="/investors" className="block pt-2">
+                <Button variant="outline" fullWidth size="sm">
+                  View All Investors
+                </Button>
+              </Link>
+            </CardBody>
+          </Card>
+
+          {/* Quick Tips Card */}
+          <Card className="bg-gradient-to-br from-accent-50 to-primary-50 border-accent-200">
+            <CardBody>
+              <div className="flex items-start gap-3">
+                <Zap size={20} className="text-accent-600 flex-shrink-0 mt-1" />
+                <div>
+                  <p className="font-semibold text-secondary-900 mb-1">Pro Tip</p>
+                  <p className="text-sm text-secondary-700">Complete your profile to increase visibility among investors</p>
+                </div>
+              </div>
             </CardBody>
           </Card>
         </div>

@@ -5,6 +5,7 @@ interface CardProps {
   className?: string;
   onClick?: () => void;
   hoverable?: boolean;
+  variant?: 'default' | 'subtle' | 'gradient';
 }
 
 export const Card: React.FC<CardProps> = ({
@@ -12,13 +13,20 @@ export const Card: React.FC<CardProps> = ({
   className = '',
   onClick,
   hoverable = false,
+  variant = 'default',
 }) => {
-  const hoverableClass = hoverable ? 'transform hover:-translate-y-1 transition-transform duration-300 cursor-pointer' : '';
+  const variantClass = {
+    default: 'bg-white border border-slate-200',
+    subtle: 'bg-slate-50 border border-slate-100',
+    gradient: 'bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200',
+  }[variant];
+
+  const hoverableClass = hoverable ? 'hover:shadow-lg hover:border-primary-200 transform hover:-translate-y-0.5 transition-smooth cursor-pointer' : '';
   const clickableClass = onClick ? 'cursor-pointer' : '';
   
   return (
     <div 
-      className={`bg-white rounded-lg shadow-md overflow-hidden ${hoverableClass} ${clickableClass} ${className}`}
+      className={`rounded-xl shadow-sm overflow-hidden ${variantClass} ${hoverableClass} ${clickableClass} ${className}`}
       onClick={onClick}
     >
       {children}
@@ -29,14 +37,17 @@ export const Card: React.FC<CardProps> = ({
 interface CardHeaderProps {
   children: React.ReactNode;
   className?: string;
+  gradient?: boolean;
 }
 
 export const CardHeader: React.FC<CardHeaderProps> = ({
   children,
   className = '',
+  gradient = false,
 }) => {
+  const bgClass = gradient ? 'bg-gradient-to-r from-slate-700 to-slate-600 text-white' : 'bg-slate-50 border-b border-slate-200';
   return (
-    <div className={`px-6 py-4 border-b border-gray-200 ${className}`}>
+    <div className={`px-6 py-5 ${bgClass} ${className}`}>
       {children}
     </div>
   );
@@ -52,7 +63,7 @@ export const CardBody: React.FC<CardBodyProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`px-6 py-4 ${className}`}>
+    <div className={`px-6 py-5 ${className}`}>
       {children}
     </div>
   );
@@ -68,7 +79,7 @@ export const CardFooter: React.FC<CardFooterProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`px-6 py-4 border-t border-gray-200 ${className}`}>
+    <div className={`px-6 py-4 border-t border-slate-200 bg-slate-50 ${className}`}>
       {children}
     </div>
   );
